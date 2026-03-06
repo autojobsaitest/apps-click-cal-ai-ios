@@ -4,9 +4,9 @@ struct FoodHistoryView: View {
     @StateObject private var viewModel: FoodAnalysisViewModel
     @State private var selectedDate = Date()
     
-    init(openAIService: OpenAIService, foodHistoryService: FoodHistoryService) {
+    init(foodAnalysisService: FoodAnalysisService, foodHistoryService: FoodHistoryService) {
         _viewModel = StateObject(wrappedValue: FoodAnalysisViewModel(
-            openAIService: openAIService,
+            foodAnalysisService: foodAnalysisService,
             foodHistoryService: foodHistoryService
         ))
     }

@@ -7,19 +7,19 @@ class FoodAnalysisViewModel: ObservableObject {
     @Published var isAnalyzing = false
     @Published var error: String?
     
-    private let openAIService: OpenAIService
+    private let foodAnalysisService: FoodAnalysisService
     private let foodHistoryService: FoodHistoryService
-    
-    init(openAIService: OpenAIService, foodHistoryService: FoodHistoryService) {
-        self.openAIService = openAIService
+
+    init(foodAnalysisService: FoodAnalysisService, foodHistoryService: FoodHistoryService) {
+        self.foodAnalysisService = foodAnalysisService
         self.foodHistoryService = foodHistoryService
     }
-    
+
     func analyzeImage(_ imageData: Data) async {
         isAnalyzing = true
         error = nil
         do {
-            let foodItem = try await openAIService.analyzeFoodImage(imageData)
+            let foodItem = try await foodAnalysisService.analyzeFoodImage(imageData)
             currentFoodItem = foodItem
             foodHistoryService.saveFoodItem(foodItem)
         } catch {
